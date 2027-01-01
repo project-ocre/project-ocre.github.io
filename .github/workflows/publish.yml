@@ -35,6 +35,10 @@ jobs:
           ref: main
           path: ocre-runtime
 
+      # The pages of ocre-image and of the samples are there
+      - name: Get the Ocre SDK
+        run: git -C ocre-runtime submodule update --init --depth 1 ocre-sdk
+
       # The same as in docs.yml of ocre-runtime
       - name: Install the tools
         run: |
